@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# vidéos sources (trop lourdes, et pas destinées à la mise en ligne)
+*.mov
+*Lindt.mp4
+.claude/
+
+# notes de travail, pas pour le public
+NOTES.md
+BRIEF.md
+prototype-reference.html

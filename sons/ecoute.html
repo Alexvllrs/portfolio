@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sons à choisir</title>
+<style>
+  body { margin: 0 auto; padding: 32px 20px 64px; max-width: 760px; background: #060607; color: #fff; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 34px; } h2 { margin: 40px 0 8px; font-size: 24px; color: #ffd23f; }
+  article { padding: 16px 0; border-bottom: 2px solid #fff; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  audio { width: 100%; margin: 8px 0; }
+  a { color: #fff; font-weight: 700; }
+  p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>Ambiance : choisissez-en une</h1>
+<p>Les lecteurs jouent les aperçus Freesound (connexion internet nécessaire). Tous les sons sont en CC0, licence vérifiée sur chaque page le 13/12/2026.</p>
+<p>Répondez avec un code, par exemple : G2.</p>
+<main id="list"></main>
+<script>
+  const groups = [
+    ['Ambiances plus gaies', [["G1","Overlook","",506495,"78 s","Boucle qui monte un peu, présentée par son auteur comme entraînante.","506/506495_6628165"],["G2","Good Morning Heaven, sans batterie","",529601,"84 s","Nappe chaleureuse.","529/529601_6628165"],["G3","Good Morning Heaven, avec rythme","",529624,"84 s","Le même morceau, version complète.","529/529624_6628165"],["G4","Recuperatio","",722381,"44 s","Musique lente et joyeuse, boîte à musique et clochettes.","722/722381_13973196"],["G5","Peaceful","",554415,"142 s","Morceau paisible.","554/554415_2975501"],["G6","Blues Guitar Loop","",721148,"40 s","Boucle de guitare, plus vivante.","721/721148_14716160"]]],
+  ];
+
+  const list = document.getElementById('list');
+  const settings = [];
+  for (const [name, sounds] of groups) {
+    list.insertAdjacentHTML('beforeend', `<h2>${name}</h2>` + sounds.map(([code, title, user, id, dur, note, path, fx = {}]) => {
+      const i = settings.push(fx) - 1;
+      return `
+      <article>
+        <h3>${code} · ${title} (${dur})</h3>
+        <p>${note}</p>
+        <audio controls preload="none" crossorigin="anonymous" data-i="${i}" src="https://cdn.freesound.org/previews/${path}-lq.mp3"></audio>
+        <p><a href="https://freesound.org/s/${id}/" target="_blank" rel="noreferrer">Page Freesound, CC0</a></p>
+      </article>`;
+    }).join(''));
+  }
+
+  // Retouches : la vitesse (qui change la hauteur) et un filtre qui coupe les aigus.
+  let ctx;
+  const wired = new Set();
+  function apply(audio) {
+    const { rate = 1, cut } = settings[audio.dataset.i];
+    audio.preservesPitch = false;
+    audio.playbackRate = rate;
+    if (!cut) return;
+    if (!wired.has(audio)) {
+      wired.add(audio);
+      ctx ??= new AudioContext();
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = cut;
+      ctx.createMediaElementSource(audio).connect(filter).connect(ctx.destination);
+    }
+    ctx.resume();
+  }
+
+  // un seul son à la fois
+  document.addEventListener('play', (e) => {
+    document.querySelectorAll('audio').forEach((a) => { if (a !== e.target) a.pause(); });
+    apply(e.target);
+  }, true);
+</script>
+</body>
+</html>

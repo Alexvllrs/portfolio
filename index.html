@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" class="pre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio d'Alexandre Villiers, étudiant en BUT MMI : web, design graphique, audiovisuel. Recherche un stage de 2e année.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alexandre Villiers · Portfolio 2027">
+  <meta property="og:description" content="Étudiant en BUT MMI : web, design graphique, audiovisuel. Recherche un stage du 5 avril au 18 juin 2027.">
+  <meta property="og:image" content="https://alexvllrs.github.io/portfolio/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#060607">
+  <title>Alexandre Villiers · Portfolio</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <noscript><style>#entry, #sound { display: none }</style></noscript>
+
+  <div id="entry" role="dialog" aria-labelledby="entry-title">
+    <p id="entry-title">Alexandre<br>Villiers</p>
+    <p>Stage de 2e année · avril à juin 2027</p>
+    <div class="load"><i id="load-bar"></i></div>
+    <p id="load-text" aria-live="polite">Chargement 0 %</p>
+    <div class="entry-buttons">
+      <button type="button" id="enter" class="solid" disabled>Entrer</button>
+    </div>
+  </div>
+
+  <div id="hud">
+    <button type="button" class="brand" id="brand">Alexandre Villiers</button>
+    <nav class="poles stg" aria-label="Pôles">
+      <button type="button" data-first="0">Web</button>
+      <button type="button" data-first="2">Design</button>
+      <button type="button" data-first="4">Audiovisuel</button>
+    </nav>
+    <div class="actions">
+      <button type="button" id="overview-open">Tout voir</button>
+      <button type="button" id="sound" aria-pressed="false">Son off</button>
+      <button type="button" id="contact">Contact</button>
+    </div>
+    <div class="count stg">
+      <p class="num"><span id="count-num">01</span><i>/ 06</i></p>
+      <p class="title" id="count-title"></p>
+      <p id="count-kind"></p>
+      <button type="button" id="open-project">Voir le projet</button>
+    </div>
+    <div class="dots stg" id="dots"></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <dialog id="overview" aria-labelledby="overview-title">
+    <div class="overview-head">
+      <h2 id="overview-title">Tous les projets</h2>
+      <button type="button" id="overview-close">Fermer ✕</button>
+    </div>
+    <ol id="overview-grid"></ol>
+    <canvas id="overview-gl" aria-hidden="true"></canvas>
+  </dialog>
+
+  <canvas id="flyer" popover="manual" aria-hidden="true"></canvas>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button type="button" id="detail-close">Fermer ✕</button>
+    <video id="detail-video" controls playsinline preload="none" hidden></video>
+    <p class="meta" id="detail-meta"></p>
+    <h2 id="detail-title"></h2>
+    <p class="kind" id="detail-kind"></p>
+    <p id="detail-desc"></p>
+    <p class="role" id="detail-role" hidden><b>Mon rôle</b><span id="detail-role-text"></span></p>
+    <ul id="detail-tags"></ul>
+    <a id="detail-link" target="_blank" rel="noopener">Voir le site ↗</a>
+    <div id="detail-shots"></div>
+    <p class="pending" id="detail-pending">Zone provisoire : ici viendront les visuels, la vidéo ou le lien du projet, avec le rôle tenu et le résultat.</p>
+    <div id="detail-more" hidden><button type="button" aria-label="Voir la suite"><span aria-hidden="true">↓</span></button></div>
+  </dialog>
+
+  <main>
+    <section id="hero">
+      <div class="hero-top">
+        <span>Portfolio 2027</span>
+        <span>Stage du 5 avril au 18 juin 2027</span>
+      </div>
+      <h1 class="name"><span class="first">Alexandre</span><span class="last">Villiers</span></h1>
+      <div class="hero-bottom">
+        <p>Étudiant à l'IUT de Béziers.<br>Web, design graphique, audiovisuel.</p>
+        <p class="cue"><i></i>Scrolle</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Ce que je sais faire</h2>
+      <ol>
+        <li class="web"><b>01</b><h3>Web</h3><p>JavaScript, PHP, WordPress, A-Frame, Phaser</p></li>
+        <li class="design"><b>02</b><h3>Design graphique</h3><p>Photoshop, Illustrator, InDesign, Figma</p></li>
+        <li class="video"><b>03</b><h3>Audiovisuel</h3><p>Premiere Pro, After Effects, DaVinci Resolve, Audition</p></li>
+      </ol>
+      <p class="search">Je cherche un stage de 2e année de BUT MMI en communication numérique (web, design graphique, audiovisuel), du 5 avril au 18 juin 2027, dans l’Hérault, l’Aude ou à Toulouse et ses environs.</p>
+    </section>
+
+    <!-- Zone vide : sa hauteur donne la course du scroll qui pilote la scène 3D. -->
+    <section id="stage" aria-label="Projets"></section>
+    <p class="nogl-msg">La 3D n'est pas disponible sur ce navigateur. La liste des projets est plus bas.</p>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <div class="about-head">
+        <p class="lead">Étudiant en 2e année de BUT MMI à l’IUT de Béziers, je me suis d’abord orienté vers la <em class="video">vidéo</em>. La formation m’a ensuite fait découvrir le <em class="design">design graphique</em> et le <em class="web">web</em>, et je pratique aujourd’hui les trois.</p>
+        <figure class="portrait">
+          <img src="projets/alexandre.png" alt="Portrait d’Alexandre Villiers" width="400" height="400" loading="lazy">
+          <figcaption><b>Alexandre Villiers</b>2e année de BUT MMI<br>IUT de Béziers<br>Stage du 5 avril au 18 juin 2027</figcaption>
+        </figure>
+      </div>
+
+      <p class="intro">J’aime chercher des idées et mener un projet jusqu’au bout. Parmi ceux dont je suis le plus fier :</p>
+      <ul class="proud">
+        <li><button type="button" data-project="3"><img src="projets/onirique.webp" alt="" loading="lazy" style="object-position:50% 80%"><span>L’affiche «&nbsp;Monde onirique&nbsp;»</span></button></li>
+        <li><button type="button" data-project="0"><img src="projets/halles.jpg" alt="" loading="lazy"><span>Le site des Halles de Béziers</span></button></li>
+        <li><button type="button" data-project="2"><img class="logo" src="projets/ways.png" alt="" loading="lazy"><span>La charte graphique way’s</span></button></li>
+      </ul>
+
+      <h3 class="offer">Ce que je peux apporter à votre entreprise</h3>
+      <dl class="facts">
+        <div>
+          <dt>Des vidéos</dt>
+          <dd>Pour présenter un produit, un métier ou un événement. Je peux les tourner, les monter, nettoyer le son et ajouter des animations.</dd>
+        </div>
+        <div>
+          <dt>Vos visuels</dt>
+          <dd>Affiches, publications pour les réseaux, documents à imprimer. Je peux aussi créer un logo et sa charte graphique, pour que tous vos supports se ressemblent.</dd>
+        </div>
+        <div>
+          <dt>Votre site web</dt>
+          <dd>Mettre à jour vos pages, préparer la maquette d’un nouveau site, puis le construire.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div class="foot-contact">
+      <h2>Un stage ?<br><span>Parlons-en.</span></h2>
+      <p class="when">Du 5 avril au 18 juin 2027 · Hérault, Aude, Toulouse et ses environs</p>
+      <ul>
+        <!-- Ajouter le CV ici quand le PDF sera prêt (le placer dans public/). -->
+        <li class="solid"><a href="mailto:alexvllrs4@gmail.com">alexvllrs4@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/alexandrevilliers" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+    <div class="foot-index">
+      <div>
+        <h3>Revoir un projet</h3>
+        <ol id="index"></ol>
+      </div>
+      <div class="foot-end">
+        <p>Alexandre Villiers · BUT MMI, IUT de Béziers</p>
+        <button id="up" type="button">Remonter ↑</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
