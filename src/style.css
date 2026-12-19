@@ -157,6 +157,8 @@ html:not(.pre) #entry { opacity: 0; visibility: hidden; }
 #about .facts dd { max-width: 820px; margin: 0; font-size: clamp(20px, min(2.3vw, 4vh), 34px); line-height: 1.32; letter-spacing: -.015em; }
 @media (max-width: 760px) {
   #about .about-head { grid-template-columns: 1fr; gap: 20px; }
+  /* les surlignages de couleur ne doivent plus se toucher d'une ligne à l'autre */
+  #about .lead { line-height: 1.42; }
   /* petit écran : la photo et sa fiche d'identité sur une même ligne, au-dessus du texte */
   #about .portrait { order: -1; display: flex; align-items: center; gap: 16px; }
   #about .portrait img { width: clamp(120px, 38vw, 190px); flex: none; }
